@@ -3,7 +3,7 @@
 A simple interactive command-line Number Guessing Game built in Python. The computer selects a random number between 1 and 100, and the player attempts to guess it within a limited number of chances based on their chosen difficulty level.
 
 - **Project URL:** https://roadmap.sh/projects/number-guessing-game
-- **Repository:** https://github.com/your-username/your-repo-name
+- **Repository:** https://github.com/KL-Bro/Number-guessing-game
 
 ## Features
 
