@@ -1,29 +1,77 @@
 import random
 
-max_attempts = 5
+DIFFICULTY_CHANCES = {"1": ("Easy", 10),
+                    "2": ("Medium", 5),
+                    "3": ("Hard", 3)}
+
+
+def show_welcome():
+    print("\n" + "=" * 45)
+    print("  WELCOME TO THE NUMBER GUESSING GAME!")
+    print("=" * 45)
+    print("Rules:")
+    print("1. I will pick a random number between 1 and 100.")
+    print("2. You need to guess the number based on hints.")
+    print("3. Your total chances depend on your difficulty choice.")
+    print("=" * 45 + "\n")
+
+
+def get_max_attempts():
+    print("Select Difficulty Level:")
+    print("1. Easy (10 chances)")
+    print("2. Medium (5 chances)")
+    print("3. Hard (3 chances)")
+
+    while True:
+        choice = input("Enter choice (1/2/3): ").strip()
+        if choice in DIFFICULTY_CHANCES:
+            name, chances = DIFFICULTY_CHANCES[choice]
+            print(f"\nGreat! You selected {name} level with {chances} chances.")
+            return chances
+        print("Invalid choice. Please enter 1, 2, or 3.")
+
 
 def play_game():
-    secret_number = random.randint(1, 10)
+    max_attempts = get_max_attempts()
+    secret_number = random.randint(1, 100)
     attempt = 0
-    
-    while attempt < max_attempts:  # inner loop — guessing
-        guess = int(input("Guess a number between 1 and 10: "))
+
+    print("\nI'm thinking of a number between 1 and 100...")
+
+    while attempt < max_attempts:
+        try:
+            guess = int(
+                input(
+                    f"\nAttempt {attempt + 1}/{max_attempts} - Enter your guess: "
+                )
+            )
+        except ValueError:
+            print("Please enter a valid integer.")
+            continue
+
         attempt += 1
-        
+
         if guess < secret_number:
-            print("Too low! Try again.")
+            print(f"Incorrect! The number is GREATER than {guess}.")
         elif guess > secret_number:
-            print("Too high! Try again.")
+            print(f"Incorrect! The number is LESS than {guess}.")
         else:
-            print("Congratulations! You guessed the correct number.")
-            break
-            
-    if attempt >= max_attempts:
-        print(f"Sorry, you've used all your attempts. The correct number was {secret_number}")
+            print(
+                f"\n Congratulations! You guessed the correct number ({secret_number}) in {attempt} attempts!"
+            )
+            return
+
+    print(
+        f"\n Game Over! You've run out of attempts. The correct number was {secret_number}."
+    )
+
+
+# --- Main Game Loop ---
+show_welcome()
 
 while True:
     play_game()
-    again = input("Play again? (yes/y to continue): ").lower()
-    if again != "yes" and again != "y":
-        print("Thanks for playing!")
+    again = input("\nPlay again? (yes/y to continue): ").lower().strip()
+    if again not in ["yes", "y"]:
+        print("Thanks for playing! Goodbye!")
         break
