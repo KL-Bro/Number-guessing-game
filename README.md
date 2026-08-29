@@ -16,3 +16,7 @@ A simple interactive command-line Number Guessing Game built in Python. The comp
 - **Attempt Counter:** Tracks total attempts used and informs the user upon completion.
 - **Input Validation:** Prevents crashes and avoids wasting attempts if invalid non-integer inputs are entered.
 - **Replay Option:** Allows users to play multiple rounds without restarting the application.
+
+## Language used
+
+- Python
